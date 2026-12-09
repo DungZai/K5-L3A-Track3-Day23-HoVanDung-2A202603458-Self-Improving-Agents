@@ -1,8 +1,11 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Ba tác vụ chunk trượt cùng nhóm ca biên. Trace cho thấy evaluator thất bại, còn issue và source dev cho thấy vòng lặp dùng điểm dừng len(items)-size+1 nên có thể bỏ batch cuối khi input không chia hết cho size; cần kiểm tra thêm input rỗng và size không dương.",
+  "lesson": "Keep the final partial batch when splitting items, and continue until every input item is included. Reject empty input and nonpositive sizes before creating batches.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0"
+  ],
+  "predicted_delta_pp": 10,
+  "predicted_token_change_pct": 8
 }
