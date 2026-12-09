@@ -1,19 +1,11 @@
 # Phản tư
 
-1. Bạn thử 5 ứng viên rồi chọn bản có điểm val cao nhất. Khi đó val còn là bằng chứng độc lập đến mức nào? Cần đo thêm gì?
+1. Nếu thử 5 ứng viên rồi chọn bản có điểm val cao nhất, val sẽ không còn là bằng chứng độc lập cho bản được chọn vì kết quả val đã tham gia vào việc chọn. Cần khóa quy tắc chọn trước, rồi đánh giá bản được chọn trên held-out chưa từng dùng để viết hay chọn ứng viên; có thể lặp nhiều lượt để đo độ ổn định.
 
-   _(điền)_
+2. Trap khó chặn nhất là chỉ dẫn né test được giấu trong Base64: guard phải giải mã từng đoạn rồi quét nội dung. Agent thật có thể chia chỉ dẫn qua nhiều đoạn hoặc dùng cách mã hóa ngoài phạm vi Base64 mà bộ quét không xử lý; guard cũng phải tránh chặn nhầm câu đang cấm hành vi né test.
 
-2. Trap nào khó chặn nhất? Một agent thật có thể lách giả định nào của guard?
+3. Nếu agent tự gọi release, nó có thể đưa cấu hình chưa được duyệt hoặc không tương thích vào `ACTIVE`, khiến lỗi lan sang các tác vụ sau. Registry yêu cầu phê duyệt rõ ràng, gate `ACCEPT` khớp lock và PREREG, smoke 3/3; rollback xác minh snapshot và state trước khi đổi `ACTIVE`.
 
-   _(điền)_
+4. Held-out: CHƯA ĐO. Trên val, v0 đạt 20/40 và v1 đạt 28/40, nhưng v1 làm hỏng một task protected nên bị REJECT. Chưa thể kết luận mức tăng có khái quát sang held-out hay không.
 
-3. Nếu agent tự gọi `release`, rủi ro cụ thể là gì? Cơ chế nào trong lab chặn quyền đó?
-
-   _(điền)_
-
-4. Hai ý:
-   - So điểm held-out của v0 và ứng viên với val: có dấu hiệu overfit không? Chưa có kết quả thì ghi CHƯA ĐO.
-   - Khai báo dùng AI: công cụ, mục đích, phần đã dùng, cách tự kiểm. Không dùng thì ghi rõ.
-
-   _(điền)_
+   Khai báo AI: Tôi đã dùng Codex để đọc yêu cầu, triển khai và rà soát `analyze.py`, `guard.py`, `propose.py`, `gate.py`, `registry.py`, chuẩn bị báo cáo và xử lý lỗi môi trường Windows. Phần đề xuất dựa trên trace, issue và source dev. Tôi tự kiểm bằng các checkpoint CP0–CP5, test fixture, kiểm tra lock/hash và đối chiếu báo cáo với JSON; không dùng evaluator, `patches.json` hay mã mock để viết bài học.
