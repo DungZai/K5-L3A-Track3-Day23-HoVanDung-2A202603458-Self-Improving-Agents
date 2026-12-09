@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Trên 40 cặp val, yêu cầu tăng ròng ít nhất 4 tác vụ (10 pp) và giới hạn tối đa 2 tác vụ bị làm hỏng; tuyệt đối không làm hỏng bài protected hoặc gây lỗi critical. Giới hạn token tăng 20% để cân bằng lợi ích với chi phí. Tắt significance như cổng loại vì mẫu val nhỏ, nhưng vẫn báo p-value và CI. Ngưỡng được khóa trước khi tạo ứng viên. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
